@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Império da Distração — Livro Digital Completo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-cream: #faf9f6;
+            --bg-white: #ffffff;
+            --primary: #0f2f2e;
+            --primary-light: #1c524f;
+            --accent: #10b981;
+            --accent-bg: rgba(16, 185, 129, 0.08);
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --radius-lg: 16px;
+            --radius-md: 8px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Sidebar Glassmorphism scrollbar correction */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        .chapter-section {
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .chapter-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Checkbox styling custom */
+        .custom-checkbox:checked + label {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen flex-col lg:flex-row">
+
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-gray-200 z-50">
+        <div id="readingProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+
+    <aside class="w-full lg:w-[340px] bg-[#0c2423] text-stone-100 flex flex-col justify-between lg:fixed lg:top-0 lg:bottom-0 lg:left-0 z-40 border-r border-emerald-950/40">
+        <div class="p-6 flex flex-col h-full max-h-screen">
+            <div class="mb-6">
+                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Edição Premium de Resgate</span>
+                <h1 class="serif-font text-2xl font-bold italic text-white mt-1">O Império da Distração</h1>
+                <div class="h-[1px] w-full bg-emerald-900/50 my-4"></div>
+            </div>
+
+            <!-- Menu de Capítulos com scroll se necessário -->
+            <nav class="sidebar-scroll flex-grow overflow-y-auto space-y-1.5 pr-2">
+                <a href="#cover" onclick="showChapter('cover')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white active">
+                    <i class="fa-solid fa-book-open text-emerald-400 w-5 text-center"></i> Capa do Livro
+                </a>
+                <a href="#introduction" onclick="showChapter('introduction')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-feather w-5 text-center text-emerald-400"></i> Introdução
+                </a>
+                <a href="#chapter1" onclick="showChapter('chapter1')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-hourglass-half w-5 text-center text-emerald-400"></i> Cap. 1: A Prisão do Tempo
+                </a>
+                <a href="#chapter2" onclick="showChapter('chapter2')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-brain w-5 text-center text-emerald-400"></i> Cap. 2: Neuroquímica do Vício
+                </a>
+                <a href="#chapter3" onclick="showChapter('chapter3')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-people-roof w-5 text-center text-emerald-400"></i> Cap. 3: O Roubo do Afeto
+                </a>
+                <a href="#chapter4" onclick="showChapter('chapter4')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-bolt-lightning w-5 text-center text-emerald-400"></i> Cap. 4: Mito da Multitarefa
+                </a>
+                <a href="#chapter5" onclick="showChapter('chapter5')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-shield-halved w-5 text-center text-emerald-400"></i> Cap. 5: O Escudo Mental
+                </a>
+                <a href="#chapter6" onclick="showChapter('chapter6')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-apple-whole w-5 text-center text-emerald-400"></i> Cap. 6: A Dieta Digital
+                </a>
+                <a href="#chapter7" onclick="showChapter('chapter7')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-calendar-day w-5 text-center text-emerald-400"></i> Cap. 7: Rotina Intencional
+                </a>
+                <a href="#conclusion" onclick="showChapter('conclusion')" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-trophy w-5 text-center text-emerald-400"></i> Epílogo & Ouro
+                </a>
+            </nav>
+
+            <div class="mt-4 pt-4 border-t border-emerald-900/50 text-xs text-emerald-500 flex flex-col gap-1">
+                <p>© 2026 O Império da Distração.</p>
+                <p>Desenvolvido para resgate de foco.</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="w-full lg:pl-[340px] flex-grow flex justify-center py-12 px-4 sm:px-6 lg:px-12">
+        <div class="max-w-[760px] w-full bg-white rounded-2xl shadow-xl border border-stone-200/60 p-6 sm:p-10 lg:p-12 relative">
+
+            <!-- ==================== CAPA ==================== -->
+            <section id="cover" class="chapter-section active">
+                <div class="text-center py-8">
+                    <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6 border border-emerald-100">
+                        Livro Digital Oficial
+                    </span>
+                    <h1 class="serif-font text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0f2f2e] leading-tight mb-4">
+                        O Império<br><span class="italic font-normal">da Distração</span>
+                    </h1>
+                    <p class="text-stone-500 text-base sm:text-lg max-w-[500px] mx-auto mb-10 font-light">
+                        Como reconquistar seu cérebro, recuperar seu tempo e viver com profundidade em uma era de ruídos infinitos.
+                    </p>
+
+                    <div class="my-8 rounded-xl overflow-hidden shadow-lg border border-stone-200">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&q=80&w=800" alt="Mesa de estudos minimalista, livro e café sob luz solar acolhedora" class="w-full h-[320px] object-cover">
+                    </div>
+
+                    <button onclick="showChapter('introduction')" class="inline-flex items-center gap-2 bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold px-8 py-3.5 rounded-full transition-all shadow-md hover:-translate-y-0.5">
+                        Começar Leitura <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== INTRODUÇÃO ==================== -->
+            <section id="introduction" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Introdução</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">O Sequestro do Silêncio</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    Você se deita para dormir exausto. O dia foi corrido, suas obrigações foram cumpridas, mas no peito resta uma sensação de vazio incômodo. Com o quarto escuro, você estica o braço e segura o celular para "ver apenas uma última coisa rápido". Um vídeo engraçado, um e-mail de trabalho, uma fofoca na timeline.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    De repente, você desperta do transe. O visor aponta que 45 minutos se esvaíram sem que você percebesse. Seu coração está sutilmente acelerado, seu pescoço tensionado e sua cabeça fervilhando de preocupações.
+                </p>
+                
+                <div class="border-l-4 border-emerald-500 pl-4 py-2 italic text-emerald-800 bg-emerald-50/40 my-6 font-medium">
+                    "O cansaço que você sente à noite não é físico. Seus músculos não pediram trégua. É o seu cérebro, exaurido e frito sob a enxurrada constante de dopamina barata que as telas lhe forçam a ingerir."
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    A sociedade moderna vive uma crise crônica de atenção. Fomos ensinados que a tecnologia digital serviria para nos libertar e poupar nosso tempo de trabalho. Mas, na verdade, nós nos tornamos dependentes de caixas de vidro de 6 polegadas. Trocamos os risos verdadeiros de uma conversa no jantar pelo ato mecânico de deslizar o polegar para baixo na esperança de encontrar a próxima novidade irrelevante.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    Este livro não propõe que você jogue seu smartphone no lixo e vá morar em uma floresta isolada. Ele é um <strong>guia pragmático, analítico e de acolhimento profundo</strong> para ensinar você a domar o algoritmo e recuperar o único recurso que você não pode comprar de volta: a sua presença consciente.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('cover')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Voltar à Capa
+                    </button>
+                    <button onclick="showChapter('chapter1')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 1 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 1 ==================== -->
+            <section id="chapter1" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 1</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">A Prisão Invisível e a Epidemia do Tempo</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    O celular deixou de ser apenas um meio de comunicação portátil para se tornar um ponto de fuga onipresente. Observe as pessoas ao seu redor na calçada, no ponto de ônibus, na fila da padaria ou na mesa de trabalho: em qualquer intervalo de cinco segundos de tédio, o braço estica e o visor brilha.
+                </p>
+                
+                <p class="leading-relaxed text-justify">
+                    O ser humano perdeu a tolerância ao ócio. O tédio criativo, que antigamente instigava a inovação e o processamento emocional de nossas vivências, hoje é visto como um vazio doloroso que precisa ser silenciado com estímulos rápidos.
+                </p>
+
+                <div class="my-6 p-6 bg-[#0f2f2e] text-white rounded-xl shadow-inner space-y-4">
+                    <h3 class="serif-font text-lg font-semibold text-emerald-400">Calculadora: O Preço das Suas Horas</h3>
+                    <p class="text-xs text-stone-300">Digite abaixo quantas horas, em média, você passa olhando para as redes sociais/celular por dia para calcular o impacto ao longo dos anos:</p>
+                    <div class="flex gap-4 items-center">
+                        <input id="hoursInput" type="number" min="1" max="24" value="4" class="w-24 px-3 py-2 rounded bg-white/10 border border-white/20 text-white font-bold text-center outline-none focus:border-emerald-400">
+                        <button onclick="calculateScreenTime()" class="bg-emerald-500 hover:bg-emerald-400 text-[#0f2f2e] font-bold px-4 py-2 rounded text-sm transition-all">Calcular Desperdício</button>
+                    </div>
+                    <div id="calculatorResult" class="text-sm border-t border-white/10 pt-3 text-stone-200">
+                        Com <strong>4 horas por dia</strong>, você passará aproximadamente <strong>60 dias inteiros</strong> por ano apenas olhando para a tela. Em 10 anos, serão <strong>1,6 anos de vida ininterrupta</strong> sob luz azul.
+                    </div>
+                </div>
+
+                <h3 class="serif-font text-xl font-bold text-[#0f2f2e]">A Realidade Estatística Nacional</h3>
+                <p class="leading-relaxed text-justify">
+                    Segundo dados divulgados pela agência global de análise digital DataReportal, o Brasil lidera o ranking de dependência eletrônica no ocidente.
+                </p>
+
+                <div class="overflow-x-auto my-6 border border-stone-200 rounded-lg">
+                    <table class="w-full text-left text-sm text-stone-600 border-collapse">
+                        <thead class="bg-stone-50 border-b border-stone-200 text-stone-700 font-semibold">
+                            <tr>
+                                <th class="p-3">Indicador Comportamental</th>
+                                <th class="p-3 text-center">Brasil (Média)</th>
+                                <th class="p-3 text-center">Média Global</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <tr>
+                                <td class="p-3 font-medium">Tempo de Tela Diário</td>
+                                <td class="p-3 text-center text-red-600 font-bold">9 horas e 32 min</td>
+                                <td class="p-3 text-center">6 horas e 37 min</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Desbloqueios de tela (dia)</td>
+                                <td class="p-3 text-center font-semibold">150 vezes</td>
+                                <td class="p-3 text-center">80 vezes</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Janela de foco contínuo</td>
+                                <td class="p-3 text-center text-red-600">Menos de 3 minutos</td>
+                                <td class="p-3 text-center">5 minutos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    A consequência desse volume abusivo de tempo gasto online é o enfraquecimento gradativo da nossa habilidade de ler textos longos, manter diálogos significativos sem interrupções e de estarmos presentes no momento mais importante da existência: o agora.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('introduction')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('chapter2')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 2 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 2 ==================== -->
+            <section id="chapter2" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 2</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">Neuroquímica do Vício: A Cilada da Dopamina Barata</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    Muitos indivíduos culpam a si mesmos por não terem força de vontade para parar de mexer no celular. No entanto, é fundamental compreender que não se trata de fraqueza de caráter. Há batalhas invisíveis sendo travadas no seu cérebro, impulsionadas por algoritmos e cientistas comportamentais.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    Toda vez que você recebe uma notificação, uma curtida no seu post ou visualiza um vídeo estimulante de 15 segundos, o seu cérebro libera uma descarga sutil de <strong>dopamina</strong>. A dopamina não é o hormônio do contentamento ou do prazer em si, mas sim o neurotransmissor da <strong>antecipação da recompensa</strong>.
+                </p>
+
+                <!-- Organograma interativo do vício em dopamina -->
+                <div class="my-8 bg-stone-50 border border-stone-200 p-6 rounded-xl space-y-6">
+                    <h3 class="serif-font text-xl font-bold text-[#0f2f2e] text-center">O Loop Neuroquímico Infinito</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                        <div class="p-4 bg-white rounded-lg shadow-sm border border-stone-100 flex flex-col justify-between">
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Fase 1</span>
+                            <p class="font-bold text-sm text-[#0f2f2e] my-2">Gatilho Interno</p>
+                            <p class="text-xs text-stone-500">Sensação rápida de tédio, cansaço ou ansiedade silenciosa.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-lg shadow-sm border border-stone-100 flex flex-col justify-between">
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Fase 2</span>
+                            <p class="font-bold text-sm text-[#0f2f2e] my-2">Comportamento</p>
+                            <p class="text-xs text-stone-500">Mão estica para pegar o smartphone e desbloquear a tela inicial.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-lg shadow-sm border border-stone-100 flex flex-col justify-between">
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Fase 3</span>
+                            <p class="font-bold text-sm text-[#0f2f2e] my-2">Recompensa</p>
+                            <p class="text-xs text-stone-500">Notificação luminosa, curtida ou vídeo curto com áudio estimulante.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-lg shadow-sm border border-stone-100 flex flex-col justify-between">
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Fase 4</span>
+                            <p class="font-bold text-sm text-[#0f2f2e] my-2">Abstinência</p>
+                            <p class="text-xs text-stone-500">A dopamina cai bruscamente, gerando desejo de deslizar a tela novamente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    Quando esse ciclo é repetido dezenas ou centenas de vezes no decorrer do seu dia, seu cérebro eleva a régua da sua sensibilidade aos estímulos. Esse fenômeno é conhecido como <strong>dessensibilização dos receptores de dopamina</strong>.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    A consequência imediata é que ler um livro físico, escutar pacientemente as angústias do seu parceiro ou realizar um relatório profissional detalhado passam a parecer tarefas extremamente entediantes e exaustivas. A sua mente habituou-se à velocidade frenética e de fácil alcance das gratificações digitais.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter1')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('chapter3')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 3 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 3 ==================== -->
+            <section id="chapter3" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 3</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">O Roubo do Afeto: O Impacto nas Relações Reais</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    Se a perda de produtividade profissional assusta, o impacto nas relações familiares e afetivas é profundamente desastroso. Há um termo moderno criado por sociólogos para denominar uma nova patologia de convívio: o <strong>phubbing</strong> (derivado da fusão entre as palavras "phone" e "snubbing" — ignorar alguém utilizando o celular).
+                </p>
+                <p class="leading-relaxed text-justify">
+                    Estar presente de corpo em um ambiente enquanto a sua mente habita uma tela é uma forma implícita de rejeição afetiva. Crianças cujos pais passam as refeições checando notificações sofrem de carência de atenção emocional e apresentam maiores índices de ansiedade infantil.
+                </p>
+
+                <div class="my-8 rounded-xl overflow-hidden shadow-lg border border-stone-200">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=800" alt="Família na mesa de jantar se olhando e conversando calorosamente sem eletrônicos por perto" class="w-full h-[320px] object-cover">
+                    <div class="bg-stone-50 text-stone-500 text-xs p-3 text-center border-t border-stone-200">
+                        O resgate da mesa de jantar limpa de aparelhos eletrônicos é a fundação de um lar equilibrado.
+                    </div>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    O celular age como uma cortina que impede que você leia os sinais sutis e não-verbais de quem está ao seu lado: a fadiga nos olhos do cônjuge, a tristeza contida na voz do seu filho ou o desejo genuíno de receber um abraço silencioso. Trocamos os momentos sagrados de união e empatia por uma curtida fria vinda de desconhecidos na internet.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    A presença real é o maior presente que você pode oferecer às pessoas que ama. Quando você deixa de olhar para baixo e passa a olhar nos olhos, você sinaliza valor e afeto verdadeiro.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter2')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('chapter4')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 4 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 4 ==================== -->
+            <section id="chapter4" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 4</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">O Mito da Multitarefa e o Declínio Cognitivo</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    "Eu consigo trabalhar, responder e-mails e escutar podcasts de desenvolvimento ao mesmo tempo". Essa é a mentira reconfortante mais espalhada no meio corporativo e social contemporâneo. A neurobiologia moderna já provou cientificamente: <strong>o cérebro humano não é multitarefa</strong>.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    O que ocorre, na verdade, é um mecanismo exaustivo que os cientistas chamam de <strong>resíduo de atenção</strong>. Toda vez que você está focado em um trabalho e desvia os olhos por apenas dois segundos para ler uma notificação no celular, seu cérebro demora em média 23 minutos para retornar ao nível inicial de concentração profunda.
+                </p>
+
+                <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-xl my-6">
+                    <h4 class="font-bold text-red-950 text-base mb-1">A Fadiga Mental Crônica</h4>
+                    <p class="text-sm text-red-900 leading-relaxed text-justify">
+                        Fazer o cérebro saltar constantemente de um estímulo para o outro consome taxas altíssimas de glicose e oxigênio cerebral. No final do expediente, esse desperdício de energia gera a sensação de um cérebro "embaçado" ou "frito", impossibilitando o relaxamento natural e impedindo a tomada de decisões criativas.
+                    </p>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    A longo prazo, a multitarefa eletrônica atrofia a nossa capacidade de memória de curto prazo e nos torna impacientes para leituras longas e raciocínios lógicos abstratos. Vivendo na superfície de feeds de notícias rasos, nós atrofiamos a nossa musculatura mental de focar no que realmente é profundo e valioso para a nossa carreira e vida pessoal.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter3')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('chapter5')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 5 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 5 ==================== -->
+            <section id="chapter5" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 5</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">O Escudo Mental: O Protocolo Antidistração</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    Como podemos, então, nos defender dessa estrutura de captura de mentes sem precisar viver à margem da sociedade moderna? A resposta está na construção de um <strong>Escudo Mental</strong>. Trata-se de reconfigurar o seu ambiente físico e digital para diminuir o atrativo inconsciente do celular.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    O design dos smartphones é concebido para ser atraente e instigante. Os aplicativos e as suas cores fortes agem diretamente em nossos instintos primários como se fossem luzes brilhantes de caça-níqueis em um cassino de Las Vegas.
+                </p>
+
+                <h3 class="serif-font text-xl font-bold text-[#0f2f2e] mt-6">Os Três Pilares do Escudo Mental</h3>
+                
+                <div class="space-y-4 my-6">
+                    <div class="p-5 bg-stone-50 border border-stone-200 rounded-xl flex gap-4">
+                        <div class="text-2xl text-emerald-500"><i class="fa-solid fa-eye-slash"></i></div>
+                        <div>
+                            <h4 class="font-bold text-[#0f2f2e] text-base mb-1">Pilar 1: Escala de Cinza</h4>
+                            <p class="text-sm text-stone-600 text-justify">Altere as configurações de acessibilidade do seu celular para "Preto e Branco". Sem as cores vibrantes do feed, as redes sociais perdem mais de 80% do apelo visual e dopaminérgico instantaneamente para o seu cérebro.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-stone-50 border border-stone-200 rounded-xl flex gap-4">
+                        <div class="text-2xl text-emerald-500"><i class="fa-solid fa-bell-slash"></i></div>
+                        <div>
+                            <h4 class="font-bold text-[#0f2f2e] text-base mb-1">Pilar 2: Silenciamento Extremo</h4>
+                            <p class="text-sm text-stone-600 text-justify">Mantenha as notificações ativas apenas para contatos vitais e chamadas de emergência. Silencie todas as redes sociais e e-mails. Você deve decidir quando entrar para checar mensagens, em vez de deixar que o celular interrompa sua vida.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-stone-50 border border-stone-200 rounded-xl flex gap-4">
+                        <div class="text-2xl text-emerald-500"><i class="fa-solid fa-door-closed"></i></div>
+                        <div>
+                            <h4 class="font-bold text-[#0f2f2e] text-base mb-1">Pilar 3: Força de Atrito Físico</h4>
+                            <p class="text-sm text-stone-600 text-justify">Crie obstáculos mecânicos entre você e o telefone. Quando estiver focado, coloque o aparelho em outro cômodo ou trancado em uma gaveta. O esforço físico para buscá-lo anula o hábito automático do cérebro de esticar o braço.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    Ao erguer essas barreiras arquitetônicas simples no seu dia a dia, você dá tempo para o seu lobo frontal processar a decisão de forma racional, rompendo o reflexo de buscar o celular inconscientemente.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter4')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('chapter6')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 6 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 6 ==================== -->
+            <section id="chapter6" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 6</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">A Dieta Digital: Estratégias Práticas para Desintoxicar</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    A reabilitação da atenção exige um plano ativo e progressivo. É improvável que você consiga passar uma semana sem celular se hoje a sua média é de 9 horas de tela por dia. O segredo está na construção de um cronograma estruturado e de fácil aplicação prática.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    Nós chamamos esse caminho de **Desafio da Desintoxicação Digital**. Experimente e registre o progresso dos seus 7 dias de libertação utilizando o nosso checklist dinâmico e interativo abaixo:
+                </p>
+
+                <!-- Checklist interativo do Desafio 7 dias -->
+                <div class="my-6 bg-white border border-stone-200 p-6 rounded-xl shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+                        <h4 class="serif-font text-lg font-bold text-[#0f2f2e]">Desafio: Resgate da Presença em 7 Dias</h4>
+                        <span id="challengeProgressBadge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">0/7 Concluído</span>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="w-full bg-stone-100 h-2 rounded-full overflow-hidden">
+                        <div id="challengeProgressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="space-y-3.5 pt-2">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task1_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task1_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 1:</strong> Mudar tela do celular para preto e branco (Escala de Cinza).</label>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task2_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task2_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 2:</strong> Desativar notificações de apps de notícias, e-mails pessoais e redes.</label>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task3_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task3_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 3:</strong> Não mexer no smartphone nos primeiros 30 minutos após levantar.</label>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task4_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task4_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 4:</strong> Fazer as três refeições do dia sem o telefone ao lado da mesa.</label>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task5_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task5_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 5:</strong> Ler 10 páginas de um livro impresso com o telefone em outro cômodo.</label>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task6_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task6_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 6:</strong> Carregar o telefone à noite fora do seu quarto de dormir.</label>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="task7_exp" class="custom-checkbox w-5 h-5 accent-emerald-500 mt-1 cursor-pointer" onchange="updateChallengeProgress()">
+                            <label for="task7_exp" class="text-sm text-stone-700 cursor-pointer"><strong>Dia 7:</strong> Ficar 4 horas seguidas offline no final de semana, focando em hobbies.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    Se você concluir esses pequenos passos, sua mente começará a perceber que o mundo físico abriga prazeres, cheiros e texturas imensamente mais doces do que qualquer filtro estético do Instagram. A vida de verdade acontece fora das telas.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter5')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('chapter7')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Cap. 7 <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CAPÍTULO 7 ==================== -->
+            <section id="chapter7" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Capítulo 7</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">Construindo uma Rotina Intencional</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    A cura definitiva para a ansiedade digital não reside no isolamento tecnológico, mas sim na construção de uma <strong>existência com intencionalidade</strong>. Viver de forma reativa significa entregar a sua cabeça para que os algoritmos decidam o que você deve ler, rir, se enfurecer e comprar.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    Viver de forma intencional é tomar as rédeas e planejar sua rotina com antecedência e com o coração voltado ao que realmente acrescenta substância para o seu crescimento.
+                </p>
+
+                <div class="overflow-x-auto my-6 border border-stone-200 rounded-lg">
+                    <table class="w-full text-left text-sm text-stone-600 border-collapse">
+                        <thead class="bg-stone-50 border-b border-stone-200 text-stone-700 font-semibold">
+                            <tr>
+                                <th class="p-4">Fase do Dia</th>
+                                <th class="p-4">O Estilo Reativo (Automático)</th>
+                                <th class="p-4">O Estilo Intencional (Presença)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <tr>
+                                <td class="p-4 font-semibold">Primeira Hora</td>
+                                <td class="p-4 text-stone-500 text-justify">Acordar com o alarme do celular e rolar o feed por 30 minutos na cama, digerindo notícias ruins e vidas perfeitas de mentira.</td>
+                                <td class="p-4 text-[#0f2f2e] font-medium text-justify">Usar despertador analógico de mesa. Tomar um copo de água, se espreguiçar, contemplar a luz do sol de olhos abertos por 10 minutos.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Horário do Almoço</td>
+                                <td class="p-4 text-stone-500 text-justify">Engolir a refeição mastigando com pressa enquanto assiste a vídeos curtos barulhentos no telefone.</td>
+                                <td class="p-4 text-[#0f2f2e] font-medium text-justify">Sentir o aroma e o sabor de cada colherada. Conversar com quem divide a mesa ou focar na mastigação de forma grata.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Ao Deitar-se</td>
+                                <td class="p-4 text-stone-500 text-justify">Assistir séries na cama e navegar nas redes sob luz azul forte até os olhos arderem de fadiga e fechar de cansaço involuntário.</td>
+                                <td class="p-4 text-[#0f2f2e] font-medium text-justify">Colocar luz baixa amarela no quarto. Dedicar os últimos 30 minutos do dia a um livro impresso, alongamento leve ou meditação tranquila.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    Quando você assume de forma ativa o controle sobre a estrutura de como passa as suas manhãs e noites, seu nível de estresse crônico cai drasticamente. A sua mente ganha um espaço de respiração que permite que você seja muito mais focado no seu trabalho e infinitamente mais afetuoso no convívio familiar.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter6')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('conclusion')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Ir para Epílogo <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CONCLUSÃO & DICA DE OURO ==================== -->
+            <section id="conclusion" class="chapter-section text-stone-700 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-600">Epílogo & Resultado Final</span>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-[#0f2f2e] leading-tight">O Resultado Final: A Arte de Viver Acordado</h2>
+                
+                <p class="leading-relaxed text-justify">
+                    Chegamos ao final desta curta, porém transformadora jornada intelectual. Se você leu este livro digital de forma atenta, você agora possui o arsenal de conhecimento necessário para resgatar a sua mente do ciclo de anestesia eletrônica.
+                </p>
+                <p class="leading-relaxed text-justify">
+                    A diferença essencial entre quem vive de cabeça baixa sob comando das redes sociais e quem se propõe a viver de forma presente é nítida. O resultado final dessa desintoxicação não é o tédio; é o **despertar do entusiasmo real de estar vivo**.
+                </p>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-6 my-8 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl text-emerald-600"><i class="fa-solid fa-star"></i></span>
+                        <h4 class="serif-font text-xl font-bold text-[#0f2f2e]">A Dica de Ouro de Sobrevivência Mental</h4>
+                    </div>
+                    <p class="text-sm leading-relaxed text-stone-700 text-justify font-medium">
+                        Se você puder escolher apenas **uma única mudança** para aplicar amanhã e salvar a sua saúde mental de forma definitiva, escolha esta: **A Regra dos Primeiros e Últimos 30 Minutos**.
+                    </p>
+                    <p class="text-sm leading-relaxed text-stone-600 text-justify">
+                        Não encoste no telefone na primeira meia hora da sua manhã e não mexa nele nos últimos trinta minutos antes de adormecer. Esses dois momentos do dia são as âncoras da sua sanidade e do seu ritmo circadiano. O início do dia determina o seu foco e calma, enquanto o fim dele pavimenta o caminho para um sono profundamente restaurador. Guarde esses momentos como rituais intocáveis de proteção da sua consciência.
+                    </p>
+                </div>
+
+                <p class="leading-relaxed text-justify">
+                    O Império da Distração continuará tentando roubar os seus dias, os seus pensamentos e o abraço do seu filho por meio de truques visuais e alertas piscando na sua tela. Mas agora, você conhece o mapa do caminho de volta para casa.
+                </p>
+                <p class="leading-relaxed text-justify font-semibold text-[#0f2f2e]">
+                    Feche este navegador, guarde o celular por um instante, olhe ao seu redor e comece a viver a sua vida real agora.
+                </p>
+
+                <div class="flex justify-between items-center pt-8 border-t border-stone-200">
+                    <button onclick="showChapter('chapter7')" class="text-stone-500 hover:text-stone-900 font-semibold text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> Capítulo Anterior
+                    </button>
+                    <button onclick="showChapter('cover')" class="bg-[#0f2f2e] hover:bg-emerald-950 text-white font-semibold text-sm px-6 py-2.5 rounded-lg flex items-center gap-1.5 transition-all">
+                        Reler Capa <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Função dinâmica para controlar a navegação dos capítulos
+        function showChapter(chapterId) {
+            // Remove a classe ativa de todas as seções
+            const sections = document.querySelectorAll('.chapter-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Adiciona a classe ativa na seção destino
+            const targetSection = document.getElementById(chapterId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Atualiza os links ativos na barra de navegação lateral
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                link.classList.remove('bg-white/10', 'text-white', 'border-l-4', 'border-emerald-500');
+                if (link.getAttribute('href') === '#' + chapterId) {
+                    link.classList.add('bg-white/10', 'text-white', 'border-l-4', 'border-emerald-500');
+                }
+            });
+
+            // Atualiza o progresso de leitura
+            updateReadingProgress(chapterId);
+
+            // Rola para o topo suavemente com suporte a mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Calcula dinamicamente o progresso estimado de leitura com base no capítulo
+        function updateReadingProgress(chapterId) {
+            const chaptersOrder = ['cover', 'introduction', 'chapter1', 'chapter2', 'chapter3', 'chapter4', 'chapter5', 'chapter6', 'chapter7', 'conclusion'];
+            const currentIndex = chaptersOrder.indexOf(chapterId);
+            const percentage = Math.round(((currentIndex + 1) / chaptersOrder.length) * 100);
+            
+            const progressBar = document.getElementById('readingProgressBar');
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+            }
+        }
+
+        // Calculadora Interativa de tempo desperdiçado em telas
+        function calculateScreenTime() {
+            const hoursInput = document.getElementById('hoursInput');
+            const resultBox = document.getElementById('calculatorResult');
+            const hours = parseFloat(hoursInput.value);
+
+            if (isNaN(hours) || hours <= 0 || hours > 24) {
+                resultBox.innerHTML = "<span class='text-red-400 font-bold'>Por favor, digite um valor de horas válido entre 1 e 24 horas.</span>";
+                return;
+            }
+
+            const daysPerYear = Math.round((hours * 365) / 24);
+            const yearsInDecade = ((hours * 365 * 10) / 24 / 365).toFixed(1);
+
+            resultBox.innerHTML = `Com <strong>${hours} horas por dia</strong>, você passará aproximadamente <strong>${daysPerYear} dias inteiros</strong> por ano olhando para a tela. Em 10 anos, serão <strong>${yearsInDecade} anos de vida ininterrupta</strong> sob o visor do celular.`;
+        }
+
+        // Atualiza o progresso do desafio prático de 7 dias
+        function updateChallengeProgress() {
+            const checkboxes = document.querySelectorAll('.custom-checkbox');
+            let checkedCount = 0;
+
+            checkboxes.forEach(box => {
+                if (box.checked) checkedCount++;
+            });
+
+            const percentage = Math.round((checkedCount / checkboxes.length) * 100);
+
+            // Atualiza o Badge de progresso
+            const badge = document.getElementById('challengeProgressBadge');
+            if (badge) {
+                badge.innerText = `${checkedCount}/7 Concluído`;
+            }
+
+            // Atualiza a barra de progresso visual do desafio
+            const progressBar = document.getElementById('challengeProgressBar');
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+            }
+        }
+
+        // Verifica a hash inicial no carregamento da página
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showChapter(hash);
+            } else {
+                showChapter('cover');
+            }
+        });
+    </script>
+</body>
+</html>
